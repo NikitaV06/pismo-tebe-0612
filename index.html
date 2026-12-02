@@ -7,9 +7,9 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>Письмо тебе · 06.12</title>
   <link rel="preload" as="image" href="assets/portrait-still.webp">
-  <link rel="stylesheet" href="style.css?v=static-cover-6">
+  <link rel="stylesheet" href="style.css?v=together-7">
   <script defer src="photos.js"></script>
-  <script defer src="gift.js?v=static-cover-6"></script>
+  <script defer src="gift.js?v=together-7"></script>
 </head>
 <body>
   <main>
@@ -100,9 +100,28 @@
         <button type="button" class="track" aria-label="След 3"><span>3</span></button>
         <button type="button" class="track" aria-label="След 4"><span>4</span></button>
       </div>
+      <button id="together-open" class="primary" hidden>Ещё один сюрприз <span aria-hidden="true">→</span></button>
       <button id="trail-action" class="primary">Показать дорожку</button>
       <button id="trail-hint" class="quiet" hidden>Подсказка</button>
       <button id="trail-exit" class="quiet">← К открытке</button>
+    </section>
+    <section id="together" class="sheet together" hidden aria-labelledby="together-title">
+      <time>06.12</time>
+      <h2 id="together-title" tabindex="-1">Мгновение для двоих</h2>
+      <div class="together-stage" aria-hidden="true">
+        <div class="together-moon"></div>
+        <div class="together-halo"></div>
+        <span class="together-heart">♥</span>
+        <div class="together-petals"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="partner partner-him"><img data-src="assets/together-him.webp" alt=""></div>
+        <div class="partner partner-her"><img data-src="assets/together-her.webp" alt=""></div>
+        <img class="together-peony" data-src="assets/peony.webp" alt="">
+      </div>
+      <p class="together-message" id="together-message" aria-live="polite"></p>
+      <div class="together-controls">
+        <button id="together-action" class="primary">Позвать друг друга</button>
+        <button id="together-back" class="quiet">← К букету</button>
+      </div>
     </section>
   </main>
   <dialog id="viewer" aria-label="Снимок целиком">

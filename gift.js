@@ -33,7 +33,7 @@ function loadArt(container) {
 }
 
 function show(panel, focusTarget) {
-  for (const section of [cover, letter, album, final, byId("trail")]) section.hidden = section !== panel;
+  for (const section of [cover, letter, album, final, byId("trail"), byId("together")]) section.hidden = section !== panel;
   loadArt(panel);
   byId(focusTarget).focus({preventScroll: true});
   window.scrollTo(0, 0);
@@ -271,6 +271,7 @@ function resetTrail() {
   trail.querySelector(".bouquet").setAttribute("aria-label","Букет пока пуст");
   byId("trail-title").textContent = "Следом за лапками";
   byId("trail-board").hidden = false;
+  byId("together-open").hidden = true;
   trailAction.textContent = "Показать дорожку";
   trailAction.disabled = false;
   trailMessage.textContent = "Запомни, где появятся следы, и коснись их в том же порядке. За каждую дорожку распустится пион.";
@@ -325,6 +326,7 @@ tracks.forEach((pad, index) => pad.addEventListener("click", () => {
     setTrailPhase("won");
     trail.classList.add("won");
     byId("trail-board").hidden = true;
+    byId("together-open").hidden = false;
     byId("trail-round").textContent = "06.12 · Два года вместе";
     byId("trail-title").textContent = "Пионы для тебя";
     trailMessage.textContent = "Я тебя очень сильно люблю!";
@@ -355,3 +357,37 @@ byId("trail-exit").addEventListener("click", () => {
   setTrailPhase("ready");
   show(final,"trail-open");
 });
+
+const together = byId("together");
+const togetherAction = byId("together-action");
+const togetherMessage = byId("together-message");
+
+function resetTogether() {
+  together.dataset.scene = "apart";
+  togetherMessage.textContent = "Позови её, чтобы встретиться посреди открытки.";
+  togetherAction.textContent = "Позвать друг друга";
+}
+
+byId("together-open").addEventListener("click", () => {
+  resetTogether();
+  show(together,"together-title");
+});
+
+togetherAction.addEventListener("click", () => {
+  switch (together.dataset.scene) {
+    case "apart":
+      together.dataset.scene = "near";
+      togetherMessage.textContent = "Вы встретились. Сделай последний маленький шаг.";
+      togetherAction.textContent = "Поцеловаться";
+      break;
+    case "near":
+      together.dataset.scene = "kiss";
+      togetherMessage.textContent = "Я тебя очень сильно люблю!";
+      togetherAction.textContent = "Ещё раз";
+      break;
+    default:
+      resetTogether();
+  }
+});
+
+byId("together-back").addEventListener("click", () => show(trail,"together-open"));
