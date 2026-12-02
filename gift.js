@@ -361,20 +361,15 @@ byId("trail-exit").addEventListener("click", () => {
 const together = byId("together");
 const togetherAction = byId("together-action");
 const togetherMessage = byId("together-message");
+const togetherTrack = byId("together-track");
 const togetherMusic = byId("together-music");
-const togetherMusicPlayer = byId("together-music-player");
-const togetherMusicVideo = byId("together-music-video");
-
-function closeTogetherMusic() {
-  togetherMusicVideo.replaceChildren();
-  togetherMusicPlayer.hidden = true;
-  togetherMusic.setAttribute("aria-expanded", "false");
-  togetherMusic.textContent = "♫ Включить Careless Whisper";
-}
+const togetherMusicStatus = byId("together-music-status");
 
 function resetTogether() {
-  closeTogetherMusic();
+  togetherTrack.pause();
+  togetherTrack.currentTime = 0;
   togetherMusic.hidden = true;
+  togetherMusicStatus.hidden = true;
   together.dataset.scene = "apart";
   togetherMessage.textContent = "Позови её, чтобы встретиться посреди открытки.";
   togetherAction.textContent = "Позвать друг друга";
@@ -396,27 +391,34 @@ togetherAction.addEventListener("click", () => {
       together.dataset.scene = "kiss";
       togetherMessage.textContent = "Я тебя очень сильно люблю!";
       togetherAction.textContent = "Ещё раз";
-      togetherMusic.hidden = false;
+      togetherMusic.hidden = !togetherTrack.hasAttribute("src");
       break;
     default:
       resetTogether();
   }
 });
 
-togetherMusic.addEventListener("click", () => {
-  if (!togetherMusicPlayer.hidden) {
-    closeTogetherMusic();
+function syncMusicButton() {
+  togetherMusic.textContent = togetherTrack.paused ? "♫ Включить Careless Whisper" : "Поставить музыку на паузу";
+}
+
+for (const event of ["play", "pause", "ended"]) {
+  togetherTrack.addEventListener(event, syncMusicButton);
+}
+
+togetherMusic.addEventListener("click", async () => {
+  togetherMusicStatus.hidden = true;
+  if (!togetherTrack.paused) {
+    togetherTrack.pause();
     return;
   }
-  const video = document.createElement("iframe");
-  video.title = "George Michael — Careless Whisper, вступление";
-  video.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-  video.referrerPolicy = "strict-origin-when-cross-origin";
-  video.src = "https://www.youtube-nocookie.com/embed/izGwDsrQ1eQ?autoplay=1&start=1&end=23&playsinline=1";
-  togetherMusicVideo.append(video);
-  togetherMusicPlayer.hidden = false;
-  togetherMusic.setAttribute("aria-expanded", "true");
-  togetherMusic.textContent = "Остановить музыку";
+  try {
+    await togetherTrack.play();
+  } catch {
+    if (together.hidden || together.dataset.scene !== "kiss") return;
+    togetherMusicStatus.textContent = "Музыка не загрузилась. Попробуй ещё раз.";
+    togetherMusicStatus.hidden = false;
+  }
 });
 
 byId("together-back").addEventListener("click", () => {

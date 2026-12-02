@@ -415,14 +415,4 @@ body{background:radial-gradient(ellipse at 50% 30%,#f9e3d3,#edcbb8 74%,#deb49e)}
   padding:0 16px;
   background:#fff1df91;
 }
-#together-music-player{width:100%;margin:0 auto 14px}
-#together-music-video iframe{
-  display:block;
-  width:100%;
-  aspect-ratio:16/9;
-  min-height:200px;
-  border:0;
-  border-radius:4px;
-  background:#442822;
-}
-#together-music-player a{display:inline-block;margin-top:8px;color:#751c29;font-size:.9rem}
+#together-music-status{margin:0 auto 12px;color:#751c29}
