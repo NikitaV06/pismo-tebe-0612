@@ -2,7 +2,7 @@
 @font-face{font-family:PT;src:url(assets/serif.woff2) format("woff2");font-display:swap}
 @font-face{font-family:PT;src:url(assets/serif-ru.woff2) format("woff2");font-display:swap;unicode-range:U+0400-052F,U+2116}
 @font-face{font-family:Marck;src:url(assets/script-ru.woff2) format("woff2");font-display:swap;unicode-range:U+0400-052F,U+2116}
-:root{color:#502c29;background:#f1dfd0;font-family:PT,Georgia,serif;--wine:#772c3b;--paper:#fff6e9;--contact:920ms;--opening:3650ms}
+:root{color:#502c29;background:#f1dfd0;font-family:PT,Georgia,serif;--wine:#772c3b;--paper:#fff6e9}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:radial-gradient(ellipse at 50% 12%,#fbefe5,transparent 65%),#f1dfd0;min-height:100svh}
@@ -35,16 +35,12 @@ main{width:min(100%,1040px);margin:auto;padding:clamp(10px,2.4vw,27px)}
 @keyframes breathe{50%{transform:scale(1.002,1.022)}}
 .sprig{width:13%;bottom:4%;right:9%;z-index:4;transform:rotate(20deg);transform-origin:80% 80%;filter:drop-shadow(0 5px 5px #714c3540)}
 .envelope{width:52%;height:47%;left:11%;top:44%;transform:rotate(-9deg);z-index:3;perspective:600px;filter:drop-shadow(1px 12px 10px #64422f47)}
-.envelope-back,.pocket,.flap,.preview{position:absolute;inset:0;border-radius:3px}
+.envelope-back,.pocket,.flap{position:absolute;inset:0;border-radius:3px}
 .envelope-back{background:#c2977b url(assets/paper.webp);box-shadow:inset 0 0 26px #79402055}
 .pocket{z-index:3;background:linear-gradient(153deg,#fff3db45 49%,#b47f63aa 50%,transparent 51%) left/52% 100% no-repeat,linear-gradient(207deg,#fff0d254 49%,#a8775c80 50%,transparent 51%) right/52% 100% no-repeat,url(assets/paper.webp);border:1px solid #a77d5e66;clip-path:polygon(0 5%,50% 53%,100% 5%,100% 100%,0 100%)}
 .flap{z-index:4;transform-origin:50% 0;background:linear-gradient(175deg,#fff5e3a8,#d5ac8bd9),url(assets/paper.webp);clip-path:polygon(0 0,100% 0,54% 60%,50% 63%,46% 60%);filter:drop-shadow(0 2px 3px #8a6858)}
-.preview{inset:5% 7% 7%;background:var(--paper) url(assets/paper.webp);border:1px solid #bd9882;z-index:2;display:grid;align-content:center;gap:4%;justify-items:center;box-shadow:0 4px 12px #63433435;opacity:0}
-.preview strong{font:normal clamp(1.2rem,6vw,2.7rem) Marck,cursive}
-.preview span{font-size:.72rem;letter-spacing:.2em}
 .seal{background:transparent url(assets/seal.webp) center/contain no-repeat;filter:drop-shadow(0 4px 3px #50252057);border:0}
 .envelope .seal{position:absolute;width:24%;height:43%;top:41%;left:38%;z-index:5}
-.envelope .seal::after{content:"";position:absolute;inset:15% 34% 15% 42%;background:#391423b5;clip-path:polygon(69% 0,25% 31%,80% 51%,37% 76%,72% 100%,22% 78%,60% 51%,7% 32%);opacity:0}
 .cover-actions{position:relative;display:grid;justify-items:center;align-content:start;gap:4px;z-index:5;min-height:97px}
 .primary,.quiet{border-radius:3px;padding:.68em 1.24em}
 .primary{border:1px solid #662333;color:#fff4e8;background:linear-gradient(#884051,#6f2737);box-shadow:0 3px 8px #56213126}
@@ -53,20 +49,7 @@ main{width:min(100%,1040px);margin:auto;padding:clamp(10px,2.4vw,27px)}
 .quiet{border:1px solid transparent;background:transparent;color:#742f40}
 .quiet:hover{border-color:#b78a7f68}
 button:disabled{opacity:.52;cursor:default}
-#open:disabled:not(.opening #open){visibility:hidden}
-.opening .envelope{animation:nudge 450ms var(--contact) both, paper-front 1ms 2295ms both}
-.opening .sprig{animation:petal 620ms var(--contact) both}
-.opening .seal{animation:seal-break 410ms 1260ms both}
-.opening .seal::after{animation:crack 410ms 1260ms both}
-.opening .flap{animation:unfold 540ms 1510ms both}
-.opening .preview{animation:deliver 2100ms 1040ms both}
 @keyframes paper-front{from{z-index:3}to{z-index:5}}
-@keyframes nudge{0%{transform:rotate(-9deg)}65%{transform:translate(-7%,5%) rotate(-12deg)}100%{transform:translate(-5%,4%) rotate(-11deg)}}
-@keyframes petal{0%,100%{transform:rotate(20deg)}35%{transform:rotate(13deg)}70%{transform:rotate(22deg)}}
-@keyframes seal-break{0%,34%{opacity:1}60%{transform:translate(6%,-5%) rotate(9deg)}100%{transform:translate(32%,36%) rotate(23deg);opacity:0}}
-@keyframes crack{0%{opacity:0}30%,100%{opacity:1}}
-@keyframes unfold{0%{transform:rotateX(0);z-index:4}55%{z-index:1}100%{transform:rotateX(178deg);z-index:1}}
-@keyframes deliver{0%,25%{opacity:0;transform:translateY(3%) scale(.97)}40%{opacity:1;z-index:2;transform:translateY(-21%)}59%{opacity:1;z-index:2;transform:translateY(-102%)}60%{z-index:6}88%,100%{opacity:1;transform:translate(12%,-47%) rotate(11deg) scale(1.23);z-index:6}}
 .sheet{position:relative;isolation:isolate;width:min(100%,670px);border-radius:4px;margin:0 auto;padding:clamp(26px,7vw,65px);animation:appear .38s both}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}}
 .letter header{text-align:center;border-bottom:1px solid #ab725947;padding-bottom:15px;margin-bottom:21px}
@@ -198,8 +181,6 @@ body{background:radial-gradient(ellipse at 50% 30%,#f9e3d3,#edcbb8 74%,#deb49e)}
 .low-bud{position:absolute;width:27%;bottom:2%;left:-6%;z-index:5;transform:rotate(32deg);filter:drop-shadow(0 5px 5px #6b3b2f48)}
 .tableau .flower-bottom{width:56%;max-width:none;right:-14%;bottom:-5%;transform:rotate(-16deg);z-index:6}
 .tableau .sprig{width:32%;left:-10%;bottom:21%;right:auto;transform:rotate(42deg);transform-origin:20% 65%;z-index:5}
-.opening .sprig{animation:ref-petal 600ms var(--contact) both}
-@keyframes ref-petal{0%,100%{transform:rotate(42deg)}36%{transform:rotate(48deg)}72%{transform:rotate(40deg)}}
 .dog{width:79%;left:25%;top:4%;z-index:4}
 .dog img{width:100%}
 .envelope{width:84%;height:30%;top:56%;left:8%;transform:rotate(-2.5deg);filter:drop-shadow(0 9px 5px #4f261e60);z-index:4}
@@ -208,20 +189,8 @@ body{background:radial-gradient(ellipse at 50% 30%,#f9e3d3,#edcbb8 74%,#deb49e)}
 .pocket{background:linear-gradient(154deg,#ead1b83f 49%,#b07b5c 50%,transparent 51%) left/51% 100% no-repeat,linear-gradient(206deg,#ead1b840 49%,#b07b5c 50%,transparent 51%) right/51% 100% no-repeat,url(assets/paper.webp)}
 .flap{background:linear-gradient(170deg,#fff1d2b0,#d5a77ee0),url(assets/paper.webp);clip-path:polygon(0 0,100% 0,53% 62%,50% 64%,47% 62%)}
 .envelope .seal{width:24%;height:45%;left:38%;top:43%}
-.opening .envelope{animation:ref-nudge 450ms var(--contact) both}
-@keyframes ref-nudge{0%{transform:rotate(-2.5deg)}65%{transform:translateY(7%) rotate(-5deg)}100%{transform:translateY(5%) rotate(-4deg)}}
-.opening .preview{animation:ref-deliver 2100ms 1040ms both}
-@keyframes ref-deliver{
-  0%,25%{opacity:0;transform:translateY(3%) scale(.97)}
-  40%{opacity:1;z-index:2;transform:translateY(-21%)}
-  59%{opacity:1;z-index:2;transform:translateY(-105%)}
-  60%{z-index:6}
-  88%,100%{opacity:1;transform:translateY(-69%) rotate(4deg) scale(1.09);z-index:6}
-}
 .cover-actions{position:absolute;inset:auto 0 max(12px,2.6cqw);z-index:7;min-height:0;gap:1px}
 .cover-actions .primary{border-radius:24px;padding:.62em 1.18em;background:linear-gradient(#8d2835,#5e1724);border-color:#9c4e47;box-shadow:0 3px 10px #59252666}
-.cover-actions .quiet{background:#ffe5d4f5;border-color:#9a6155;border-radius:22px;min-height:44px;padding:.35em .8em;margin-top:3px}
-.opening .cover-actions .primary{display:none}
 .letter{color:#4d2a23;background:radial-gradient(ellipse at 50% 26%,#fff0e1e6,#fce0cbd9 77%,#ecc2a8b8),url(assets/paper.webp)}
 .letter header,.album header{text-align:center}
 .letter header::after,.album header::after{content:"────  ♡  ────";display:block;margin:.45em auto -.15em;color:#aa5b58;font:normal .95rem Georgia,serif;letter-spacing:.1em}
@@ -237,8 +206,6 @@ body{background:radial-gradient(ellipse at 50% 30%,#f9e3d3,#edcbb8 74%,#deb49e)}
   .writing-lines{gap:7px;margin-top:12px}
 }
 .dog{--dog-w:84cqw;left:22%;width:var(--dog-w);top:calc(56% - var(--dog-w) * .803 + 3px);z-index:5}
-.opening .envelope{animation:ref-nudge 450ms var(--contact) both,ref-paper-front 1ms 2190ms both}
-@keyframes ref-paper-front{from{z-index:4}to{z-index:6}}
 @media(min-width:650px){.cover{width:min(100%,458px,54svh)}}
 @media(max-height:620px) and (max-width:500px){
   .card{min-height:max(522px,calc(100svh - 20px))}
@@ -249,16 +216,13 @@ body{background:radial-gradient(ellipse at 50% 30%,#f9e3d3,#edcbb8 74%,#deb49e)}
 
 /* Photographed stationery, composed on a common tabletop. */
 .card{--foot:12%;--mail-width:81cqw;--mail-height:36cqw;border:0;background:#f4d6bb;isolation:isolate;overflow:hidden}
-.scene-art,.card::after{
+.scene-art{
   position:absolute;inset:0;width:100%;height:100%;
   border:solid transparent;border-width:44cqw 0 84cqw;
   border-image:url(assets/boudoir.webp) 452 0 745 0 fill / 1 0 / 0 stretch;
 }
 .scene-art{pointer-events:none}
 .card::before{display:none}
-.card::after{content:"";z-index:2;pointer-events:none;mask-image:radial-gradient(ellipse at 98% 90%,#000 2%,transparent 14%);transform-origin:98% 91%}
-.opening .card::after{animation:rustle .68s var(--contact) both}
-@keyframes rustle{0%,100%{transform:none}38%{transform:rotate(.8deg)}}
 .card-title{inset:19.2% 0 auto}
 .cover-date time{font-weight:400;font-size:clamp(1.55rem,8cqw,2.4rem)}
 .card h1{font-size:clamp(3rem,16.3cqw,4.9rem);color:#641e29;text-shadow:0 1px #ffedde80}
@@ -277,11 +241,6 @@ body{background:radial-gradient(ellipse at 50% 30%,#f9e3d3,#edcbb8 74%,#deb49e)}
 .envelope .pocket{background-image:url(assets/mail-pocket.webp)}
 .envelope .flap{background-image:url(assets/mail-flap.webp)}
 .envelope .seal{background-image:url(assets/wax-layer.webp);transform-origin:50% 62%}
-.envelope .seal::after{inset:50% 49% 29% 48%;background:#391423b5}
-.opening .envelope .seal{animation:crumble .5s 1.3s both}
-@keyframes crumble{35%{opacity:1}to{transform:translate(1%,14%) rotate(9deg);opacity:0}}
-.opening .envelope{animation:press-paper .36s var(--contact) both,ref-paper-front 1ms 2190ms both}
-@keyframes press-paper{from{transform:rotate(-1.6deg)}to{transform:translateY(3%) rotate(-2.2deg)}}
 .card .cover-actions{bottom:3.1%}
 .cover-actions .primary,.primary{background:linear-gradient(#813845,#682532);box-shadow:inset 0 0 0 2px #8e4955,0 4px 12px #481d2842}
 .cover-actions .primary{padding-inline:1.55em}
@@ -300,13 +259,9 @@ body{background:radial-gradient(ellipse at 50% 30%,#f9e3d3,#edcbb8 74%,#deb49e)}
  .dog{--dog-w:75cqw;left:25%}.envelope{left:14%}
 }
 .dog-rest{position:relative;aspect-ratio:3/2}
-/* Keep the portrait on a single, stationary layer throughout opening. */
+/* Keep the cover portrait on its own layer. */
 #cover .dog{filter:none;z-index:7}
 #cover .dog-rest,.letter-dog{animation:none;transform:none}
-.dog img.lid{position:absolute;top:35.7421875%;width:8.33333333%;height:10.15625%;pointer-events:none;clip-path:inset(0 0 100%)}
-.lid-left{left:28.58072917%}
-.lid-right{left:48.76302083%}
-.opening .lid{clip-path:none;animation:blink .32s .09s both}
 
 #trail-open{position:relative;z-index:2;display:block;margin:20px auto 0}
 #final .final-actions{margin-top:5px}
@@ -376,3 +331,5 @@ body{background:radial-gradient(ellipse at 50% 30%,#f9e3d3,#edcbb8 74%,#deb49e)}
   border-radius:50%;
   overflow:hidden;
 }
+
+.letter:not(.put-aside){animation:none}

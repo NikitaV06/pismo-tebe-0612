@@ -3,7 +3,6 @@
 const byId = (id) => document.getElementById(id);
 const cover = byId("cover");
 const open = byId("open");
-const skip = byId("skip");
 const letter = byId("letter");
 const album = byId("album");
 const final = byId("final");
@@ -20,7 +19,6 @@ for (let index = 0; index < photos.length; index += 2) {
 }
 const warmed = new Set();
 let page = 0;
-let openingTimer;
 let transitionTimer;
 let turning = false;
 let photoTrigger;
@@ -42,10 +40,6 @@ function show(panel, focusTarget) {
 }
 
 function showLetter() {
-  clearTimeout(openingTimer);
-  cover.classList.remove("opening");
-  open.disabled = false;
-  skip.hidden = true;
   byId("album-open").hidden = !photos.length;
   byId("no-photos").hidden = !!photos.length;
   show(letter, "letter-title");
@@ -57,26 +51,7 @@ function preload(src) {
   image.src = src;
   return decode(image).then(() => image.naturalWidth > 0);
 }
-Promise.all([
-  ...Array.from(cover.querySelectorAll("img[src]"), decode),
-  preload("assets/boudoir.webp"), preload("assets/mail-flap.webp"),
-  preload("assets/mail-pocket.webp"), preload("assets/wax-layer.webp"), document.fonts.ready
-]).finally(() => {
-  open.disabled = false;
-});
-
-open.addEventListener("click", () => {
-  if (motion.matches) return showLetter();
-  open.disabled = true;
-  skip.hidden = false;
-  skip.focus({preventScroll:true});
-  cover.classList.add("opening");
-  openingTimer = setTimeout(showLetter, 3650);
-});
-skip.addEventListener("click", showLetter);
-motion.addEventListener("change", (event) => {
-  if (event.matches && !skip.hidden) showLetter();
-});
+open.addEventListener("click", showLetter);
 
 function warm(index) {
   for (const photo of spreads[index] || []) {
