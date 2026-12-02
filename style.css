@@ -269,11 +269,11 @@ body{background:radial-gradient(ellipse at 50% 30%,#f9e3d3,#edcbb8 74%,#deb49e)}
 .trail h2{font-size:clamp(2.2rem,9vw,3.8rem);line-height:1.04;margin:.2em 0}
 .bouquet{position:relative;width:min(78%,265px);height:94px;margin:12px auto;transition:height .65s ease}
 .bouquet i,.bouquet b{position:absolute;background:center/contain no-repeat;inset:0 auto 0 0;width:46%;transform:rotate(var(--tilt));transform-origin:50% 85%}
-.bouquet i{--tilt:-19deg;background-image:url(assets/peony.webp);opacity:.2;filter:grayscale(.95)}
+.bouquet i{--tilt:-19deg;background-image:url(assets/peony.webp);opacity:.2;filter:drop-shadow(0 3px 3px #643c302b)}
 .bouquet i:nth-child(2){--tilt:22deg;left:auto;right:0}
 .bouquet i:nth-child(3){--tilt:-3deg;left:26%;top:12%;width:48%}
-.bouquet i.picked{opacity:1;filter:drop-shadow(0 3px 3px #643c302b);animation:unfurl .65s ease-out both}
-@keyframes unfurl{from{opacity:.3;transform:rotate(calc(var(--tilt) - 12deg)) scale(.68)}}
+.bouquet i.picked{opacity:1;animation:unfurl .65s ease-out both}
+@keyframes unfurl{from{transform:rotate(calc(var(--tilt) - 12deg)) scale(.68)}}
 .bouquet b{background-image:url(assets/silk.webp);inset:auto 25% -16%;width:50%;height:44%;opacity:0}
 .trail.won .bouquet{height:clamp(170px,33vh,260px);margin:27px auto 35px}
 .trail.won .bouquet b{opacity:1;animation:appear .5s ease-out}
@@ -332,7 +332,8 @@ body{background:radial-gradient(ellipse at 50% 30%,#f9e3d3,#edcbb8 74%,#deb49e)}
   overflow:hidden;
 }
 
-.letter:not(.put-aside){animation:none}
+.letter:not(.put-aside){animation:letter-fade .35s ease-out both}
+@keyframes letter-fade{from{opacity:0}to{opacity:1}}
 
 #together-open{display:block;margin:10px auto 4px}
 .together{
