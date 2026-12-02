@@ -361,8 +361,20 @@ byId("trail-exit").addEventListener("click", () => {
 const together = byId("together");
 const togetherAction = byId("together-action");
 const togetherMessage = byId("together-message");
+const togetherMusic = byId("together-music");
+const togetherMusicPlayer = byId("together-music-player");
+const togetherMusicVideo = byId("together-music-video");
+
+function closeTogetherMusic() {
+  togetherMusicVideo.replaceChildren();
+  togetherMusicPlayer.hidden = true;
+  togetherMusic.setAttribute("aria-expanded", "false");
+  togetherMusic.textContent = "♫ Включить Careless Whisper";
+}
 
 function resetTogether() {
+  closeTogetherMusic();
+  togetherMusic.hidden = true;
   together.dataset.scene = "apart";
   togetherMessage.textContent = "Позови её, чтобы встретиться посреди открытки.";
   togetherAction.textContent = "Позвать друг друга";
@@ -384,10 +396,30 @@ togetherAction.addEventListener("click", () => {
       together.dataset.scene = "kiss";
       togetherMessage.textContent = "Я тебя очень сильно люблю!";
       togetherAction.textContent = "Ещё раз";
+      togetherMusic.hidden = false;
       break;
     default:
       resetTogether();
   }
 });
 
-byId("together-back").addEventListener("click", () => show(trail,"together-open"));
+togetherMusic.addEventListener("click", () => {
+  if (!togetherMusicPlayer.hidden) {
+    closeTogetherMusic();
+    return;
+  }
+  const video = document.createElement("iframe");
+  video.title = "George Michael — Careless Whisper, вступление";
+  video.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  video.referrerPolicy = "strict-origin-when-cross-origin";
+  video.src = "https://www.youtube-nocookie.com/embed/izGwDsrQ1eQ?autoplay=1&start=1&end=23&playsinline=1";
+  togetherMusicVideo.append(video);
+  togetherMusicPlayer.hidden = false;
+  togetherMusic.setAttribute("aria-expanded", "true");
+  togetherMusic.textContent = "Остановить музыку";
+});
+
+byId("together-back").addEventListener("click", () => {
+  resetTogether();
+  show(trail,"together-open");
+});

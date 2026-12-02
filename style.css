@@ -407,3 +407,22 @@ body{background:radial-gradient(ellipse at 50% 30%,#f9e3d3,#edcbb8 74%,#deb49e)}
 .together-message{min-height:3em;margin:19px 0 8px;text-wrap:balance}
 .together[data-scene="kiss"] .together-message{color:#751c29}
 .together-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px}
+
+#together-music{
+  margin:0 auto 12px;
+  border:1px solid #b88e7f;
+  border-radius:24px;
+  padding:0 16px;
+  background:#fff1df91;
+}
+#together-music-player{width:100%;margin:0 auto 14px}
+#together-music-video iframe{
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  min-height:200px;
+  border:0;
+  border-radius:4px;
+  background:#442822;
+}
+#together-music-player a{display:inline-block;margin-top:8px;color:#751c29;font-size:.9rem}
