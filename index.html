@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4e7d8">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Письмо тебе · 06.12</title>
+  <link rel="preload" as="image" href="assets/portrait-still.webp">
+  <link rel="stylesheet" href="style.css?v=final-layout-5">
+  <script defer src="photos.js"></script>
+  <script defer src="gift.js?v=final-layout-5"></script>
+</head>
+<body>
+  <main>
+    <section id="cover" class="cover" aria-labelledby="cover-title">
+      <div class="card">
+        <div class="scene-art" aria-hidden="true"></div>
+        <header class="card-title">
+          <div class="cover-date"><span aria-hidden="true">♥</span><time>06.12</time><span aria-hidden="true">♥</span></div>
+          <div class="rule" aria-hidden="true">♡</div>
+          <h1 id="cover-title" tabindex="-1">Письмо тебе</h1>
+          <div class="rule rule-small" aria-hidden="true">♡</div>
+          <div class="writing-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </header>
+        <div class="tableau" aria-hidden="true">
+          <div class="envelope">
+            <div class="envelope-back"></div>
+            <div class="preview"><span>06.12</span><strong>Письмо тебе</strong></div>
+            <div class="pocket"></div>
+            <div class="flap"></div>
+            <div class="seal"></div>
+          </div>
+          <div class="dog">
+            <img class="dog-rest" src="assets/portrait-still.webp" alt="">
+            <img class="lid lid-left" src="assets/lid-left.webp" alt="">
+            <img class="lid lid-right" src="assets/lid-right.webp" alt="">
+          </div>
+        </div>
+        <div class="cover-actions">
+          <button id="open" class="primary" aria-controls="letter" disabled>Открыть письмо <span aria-hidden="true">↗</span></button>
+          <button id="skip" class="quiet" hidden>Пропустить анимацию</button>
+        </div>
+      </div>
+    </section>
+
+    <article id="letter" class="letter sheet" hidden aria-labelledby="letter-title">
+      <header>
+        <time>06.12</time>
+        <h2 id="letter-title" tabindex="-1">Письмо тебе</h2>
+      </header>
+      <p>Любимая, спасибо что ты у меня есть. Я благодарен тебе за всё то время что мы с тобой вместе, за все эти два года. Я благоден жизни что встретил тебя и что именно ты моя девушка, а в будущем жена.</p>
+      <p>Извини, что иногда я бываю злой и недовольный, что могу обидеть тебя словом или поступком, я правда не специально. Я тебя очень сильно люблю и больше всего на свете хочу чтобы ты не плакала и была самая счастливая в мире.</p>
+      <div class="letter-mark" aria-hidden="true">♡</div>
+      <p>Ты у меня самая лучшая девочка в мире, лучше нигде и ни у кого нету. Ты у меня самая красивая, милая, умная, добрая, умелая, талантливая и вообще самая замчательная на свете.</p>
+      <p class="last-line">Я тебя очень сильно люблю!</p>
+      <div class="letter-actions">
+        <button id="album-open" class="primary" hidden>Наши два года <span aria-hidden="true">→</span></button>
+        <button id="no-photos" class="quiet" hidden>К последней странице →</button>
+      </div>
+      <img class="letter-dog" data-src="assets/dachshund.webp" alt="">
+    </article>
+
+    <section id="album" class="album" hidden aria-labelledby="album-title">
+      <header>
+        <h2 id="album-title" tabindex="-1">Наши два года</h2>
+        <p id="count" aria-live="polite"></p>
+      </header>
+      <div id="spread" class="spread"></div>
+      <nav class="navigation" aria-label="Листать альбом">
+        <button id="previous" class="quiet">← Назад</button>
+        <button id="next" class="primary">Дальше →</button>
+      </nav>
+      <button id="back-letter" class="quiet">К письму</button>
+    </section>
+
+    <section id="final" class="final sheet" hidden aria-labelledby="final-title">
+      <img class="final-peony final-peony-top" data-src="assets/peony.webp" alt="">
+      <img class="final-peony final-peony-bottom" data-src="assets/peony.webp" alt="">
+      <time>06.12</time>
+      <h2 id="final-title" tabindex="-1">Я тебя очень сильно люблю!</h2>
+      <button id="trail-open" class="primary">Следом за лапками <span aria-hidden="true">→</span></button>
+      <div class="final-scene">
+        <img id="final-dog" data-src="assets/dachshund.webp" alt="Кремовая такса отдыхает у края открытки">
+        <img class="final-blink" data-src="assets/sleepy.webp" alt="">
+        <button id="heart" class="seal" aria-label="Коснуться сургучного сердечка"></button>
+      </div>
+      <div class="final-actions">
+        <button id="final-back" class="quiet">← Назад</button>
+        <button id="restart" class="quiet">Посмотреть сначала</button>
+      </div>
+    </section>
+    <section id="trail" class="sheet trail" hidden aria-labelledby="trail-title">
+      <time>06.12</time>
+      <h2 id="trail-title" tabindex="-1">Следом за лапками</h2>
+      <div class="bouquet" role="img" aria-label="Букет пока пуст">
+        <i></i><i></i><i></i><b></b>
+      </div>
+      <p class="trail-round" id="trail-round"></p>
+      <p id="trail-message" aria-live="polite" aria-atomic="true"></p>
+      <div id="trail-board" class="trail-board" role="group" aria-label="Четыре отпечатка лап">
+        <button type="button" class="track" aria-label="След 1"><span>1</span></button>
+        <button type="button" class="track" aria-label="След 2"><span>2</span></button>
+        <button type="button" class="track" aria-label="След 3"><span>3</span></button>
+        <button type="button" class="track" aria-label="След 4"><span>4</span></button>
+      </div>
+      <button id="trail-action" class="primary">Показать дорожку</button>
+      <button id="trail-hint" class="quiet" hidden>Подсказка</button>
+      <button id="trail-exit" class="quiet">← К открытке</button>
+    </section>
+  </main>
+  <dialog id="viewer" aria-label="Снимок целиком">
+    <button id="close-photo" class="close" aria-label="Закрыть фото" autofocus>×</button>
+    <figure><img id="full-photo" alt=""><figcaption id="caption" hidden></figcaption></figure>
+  </dialog>
+  <noscript><style>#letter[hidden]{display:block}.cover-actions{display:none}</style></noscript>
+</body>
+</html>
