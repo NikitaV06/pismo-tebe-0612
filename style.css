@@ -225,7 +225,7 @@ body{background:radial-gradient(ellipse at 50% 30%,#f9e3d3,#edcbb8 74%,#deb49e)}
 .card::before{display:none}
 .card-title{inset:19.2% 0 auto}
 .cover-date time{font-weight:400;font-size:clamp(1.55rem,8cqw,2.4rem)}
-.card h1{font-size:clamp(3rem,16.3cqw,4.9rem);color:#641e29;text-shadow:0 1px #ffedde80}
+.card h1{font-size:clamp(2.4rem,13.7cqw,4.4rem);color:#641e29;text-shadow:0 1px #ffedde80}
 .writing-lines{width:53%;gap:7px;opacity:.63;margin-top:12px}
 .writing-lines i{height:1.4px}
 .tableau{inset:0;width:100%;height:100%;pointer-events:none}
