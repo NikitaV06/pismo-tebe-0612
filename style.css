@@ -384,9 +384,9 @@ body{background:radial-gradient(ellipse at 50% 30%,#f9e3d3,#edcbb8 74%,#deb49e)}
 .together[data-scene="kiss"] .together-heart{animation:together-heart 1.1s .65s ease-out both}
 @keyframes together-glow{from{opacity:0}to{opacity:1}}
 @keyframes together-heart{
-  from{opacity:0;transform:translateY(-100%) scale(.6)}
-  60%{opacity:1;transform:translateY(-132%) scale(1.13)}
-  to{opacity:1;transform:translateY(-150%)}
+  from{opacity:0;transform:translateY(-76%) scale(.6)}
+  60%{opacity:1;transform:translateY(-98%) scale(1.05)}
+  to{opacity:1;transform:translateY(-105%)}
 }
 .together-petals i{
   position:absolute;z-index:3;top:var(--y);left:var(--x);width:3%;height:2.7%;
